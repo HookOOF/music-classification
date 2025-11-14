@@ -1,0 +1,16 @@
+# Зависимости проекта «Классификация музыкальных жанров по аудиопризнакам»
+# Проверено на Python 3.12. Установка:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# --- ядро пайплайна (src/run_experiments.py) ---
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+xgboost>=2.0
+
+# --- опционально ---
+seaborn>=0.13      # оформление графиков в ноутбуке
+jupyter>=1.0       # запуск notebooks/music_genre_classification.ipynb
+librosa>=0.10      # только если извлекать признаки из сырого аудио (.wav) вместо готового CSV
+soundfile>=0.12    # бэкенд ввода-вывода для librosa
