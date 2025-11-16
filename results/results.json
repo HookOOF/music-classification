@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "dataset": "GTZAN Genre Collection (pre-extracted 30-sec features)",
+    "n_samples": 1000,
+    "n_features": 57,
+    "n_classes": 10,
+    "genres": [
+      "blues",
+      "classical",
+      "country",
+      "disco",
+      "hiphop",
+      "jazz",
+      "metal",
+      "pop",
+      "reggae",
+      "rock"
+    ],
+    "test_size": 0.2,
+    "n_folds": 5,
+    "random_state": 42,
+    "chance_accuracy": 0.1,
+    "best_model": "SVM (RBF)"
+  },
+  "models": {
+    "Baseline (stratified)": {
+      "test_accuracy": 0.1,
+      "test_macro_f1": 0.0989,
+      "test_weighted_f1": 0.0989,
+      "cv_accuracy_mean": 0.0963,
+      "cv_accuracy_std": 0.0094,
+      "cv_macro_f1_mean": 0.095,
+      "cv_macro_f1_std": 0.0097
+    },
+    "Logistic Regression": {
+      "test_accuracy": 0.71,
+      "test_macro_f1": 0.7107,
+      "test_weighted_f1": 0.7107,
+      "cv_accuracy_mean": 0.7162,
+      "cv_accuracy_std": 0.0226,
+      "cv_macro_f1_mean": 0.7167,
+      "cv_macro_f1_std": 0.0206
+    },
+    "k-NN (k=5)": {
+      "test_accuracy": 0.67,
+      "test_macro_f1": 0.6695,
+      "test_weighted_f1": 0.6695,
+      "cv_accuracy_mean": 0.6562,
+      "cv_accuracy_std": 0.0112,
+      "cv_macro_f1_mean": 0.657,
+      "cv_macro_f1_std": 0.0123
+    },
+    "SVM (RBF)": {
+      "test_accuracy": 0.765,
+      "test_macro_f1": 0.764,
+      "test_weighted_f1": 0.764,
+      "cv_accuracy_mean": 0.7488,
+      "cv_accuracy_std": 0.0183,
+      "cv_macro_f1_mean": 0.7481,
+      "cv_macro_f1_std": 0.0195
+    },
+    "Random Forest": {
+      "test_accuracy": 0.7,
+      "test_macro_f1": 0.6937,
+      "test_weighted_f1": 0.6937,
+      "cv_accuracy_mean": 0.7113,
+      "cv_accuracy_std": 0.0232,
+      "cv_macro_f1_mean": 0.7109,
+      "cv_macro_f1_std": 0.0223
+    },
+    "XGBoost": {
+      "test_accuracy": 0.735,
+      "test_macro_f1": 0.7283,
+      "test_weighted_f1": 0.7283,
+      "cv_accuracy_mean": 0.7063,
+      "cv_accuracy_std": 0.0411,
+      "cv_macro_f1_mean": 0.7021,
+      "cv_macro_f1_std": 0.041
+    }
+  },
+  "per_class": {
+    "blues": {
+      "precision": 0.773,
+      "recall": 0.85,
+      "f1": 0.81,
+      "support": 20
+    },
+    "classical": {
+      "precision": 0.739,
+      "recall": 0.85,
+      "f1": 0.791,
+      "support": 20
+    },
+    "country": {
+      "precision": 0.85,
+      "recall": 0.85,
+      "f1": 0.85,
+      "support": 20
+    },
+    "disco": {
+      "precision": 0.688,
+      "recall": 0.55,
+      "f1": 0.611,
+      "support": 20
+    },
+    "hiphop": {
+      "precision": 0.842,
+      "recall": 0.8,
+      "f1": 0.821,
+      "support": 20
+    },
+    "jazz": {
+      "precision": 0.773,
+      "recall": 0.85,
+      "f1": 0.81,
+      "support": 20
+    },
+    "metal": {
+      "precision": 0.941,
+      "recall": 0.8,
+      "f1": 0.865,
+      "support": 20
+    },
+    "pop": {
+      "precision": 0.737,
+      "recall": 0.7,
+      "f1": 0.718,
+      "support": 20
+    },
+    "reggae": {
+      "precision": 0.625,
+      "recall": 0.75,
+      "f1": 0.682,
+      "support": 20
+    },
+    "rock": {
+      "precision": 0.722,
+      "recall": 0.65,
+      "f1": 0.684,
+      "support": 20
+    }
+  },
+  "confusion_pairs": [
+    {
+      "true": "classical",
+      "pred": "jazz",
+      "count": 3
+    },
+    {
+      "true": "disco",
+      "pred": "pop",
+      "count": 3
+    },
+    {
+      "true": "metal",
+      "pred": "blues",
+      "count": 3
+    },
+    {
+      "true": "pop",
+      "pred": "reggae",
+      "count": 3
+    },
+    {
+      "true": "disco",
+      "pred": "rock",
+      "count": 2
+    },
+    {
+      "true": "hiphop",
+      "pred": "disco",
+      "count": 2
+    },
+    {
+      "true": "hiphop",
+      "pred": "reggae",
+      "count": 2
+    },
+    {
+      "true": "jazz",
+      "pred": "classical",
+      "count": 2
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "chroma_stft_mean",
+      "importance": 0.0483
+    },
+    {
+      "feature": "perceptr_var",
+      "importance": 0.0412
+    },
+    {
+      "feature": "mfcc4_mean",
+      "importance": 0.0322
+    },
+    {
+      "feature": "spectral_bandwidth_mean",
+      "importance": 0.0304
+    },
+    {
+      "feature": "chroma_stft_var",
+      "importance": 0.0296
+    },
+    {
+      "feature": "rms_var",
+      "importance": 0.0288
+    },
+    {
+      "feature": "rms_mean",
+      "importance": 0.0278
+    },
+    {
+      "feature": "mfcc5_var",
+      "importance": 0.026
+    },
+    {
+      "feature": "mfcc1_mean",
+      "importance": 0.0254
+    },
+    {
+      "feature": "spectral_centroid_var",
+      "importance": 0.0253
+    },
+    {
+      "feature": "harmony_var",
+      "importance": 0.0232
+    },
+    {
+      "feature": "rolloff_mean",
+      "importance": 0.0227
+    },
+    {
+      "feature": "mfcc9_mean",
+      "importance": 0.0217
+    },
+    {
+      "feature": "rolloff_var",
+      "importance": 0.0213
+    },
+    {
+      "feature": "mfcc7_var",
+      "importance": 0.019
+    }
+  ],
+  "ablation": {
+    "MFCC": {
+      "n_features": 40,
+      "accuracy": 0.695
+    },
+    "Chroma": {
+      "n_features": 2,
+      "accuracy": 0.365
+    },
+    "Spectral centroid": {
+      "n_features": 2,
+      "accuracy": 0.315
+    },
+    "Spectral bandwidth": {
+      "n_features": 2,
+      "accuracy": 0.33
+    },
+    "Spectral rolloff": {
+      "n_features": 2,
+      "accuracy": 0.34
+    },
+    "Zero-crossing rate": {
+      "n_features": 2,
+      "accuracy": 0.315
+    },
+    "Tempo": {
+      "n_features": 1,
+      "accuracy": 0.18
+    },
+    "RMS energy": {
+      "n_features": 2,
+      "accuracy": 0.365
+    },
+    "Harmony/Perceptr": {
+      "n_features": 4,
+      "accuracy": 0.525
+    }
+  },
+  "confusion_matrix": [
+    [
+      17,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      11,
+      1,
+      0,
+      1,
+      3,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      16,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      14,
+      3,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      15,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      13
+    ]
+  ]
+}
